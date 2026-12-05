@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kjøtt Supply Co. — Hand-cut, hand-stitched leather goods</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;900&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#151311; --ink2:#2a2622; --paper:#EDE7DC; --paper2:#E3DBCD; --kraft:#C9B48E;
+  --tan:#A8642F; --red:#C13A29; --line:rgba(21,19,17,.16); --muted:#6b635a;
+  --stencil:'Big Shoulders Stencil Display', Impact, sans-serif;
+  --sans:'Archivo', system-ui, sans-serif; --mono:'JetBrains Mono', ui-monospace, monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+.stencil{font-family:var(--stencil);font-weight:900;text-transform:uppercase;letter-spacing:.01em;line-height:.86}
+
+/* announcement + header */
+.announce{background:var(--red);color:#fff;text-align:center;padding:9px 16px}
+.announce b{font-weight:600}
+header.site{position:sticky;top:0;z-index:40;background:rgba(237,231,220,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.logo{display:flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1}
+.logo .k{font-family:var(--stencil);font-weight:900;font-size:34px;letter-spacing:.04em}
+.logo .s{font-family:var(--sans);font-weight:600;font-size:8.5px;letter-spacing:.62em;margin-top:2px;padding-left:.62em}
+nav.main{display:flex;gap:28px}
+nav.main a{text-decoration:none;font-weight:500;font-size:14px;position:relative;padding:6px 0}
+nav.main a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:.25s}
+nav.main a:hover:after,nav.main a.on:after{transform:scaleX(1)}
+.bagbtn{display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px}
+.bagbtn .n{background:var(--red);color:#fff;min-width:22px;height:22px;border-radius:99px;display:grid;place-items:center;font-size:12px}
+.menu-t{display:none}
+
+/* hero */
+.hero{background:var(--ink);color:var(--paper);overflow:hidden;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;min-height:calc(100vh - 108px);max-height:860px}
+.hero-copy{padding:64px 0 56px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.hero h1{font-size:clamp(64px,10.5vw,168px)}
+.hero h1 .r{color:var(--red)}
+.hero p.lede{max-width:440px;color:#cfc6b8;font-size:18px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 24px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s, background .2s}
+.btn:active{transform:scale(.97)}
+.btn.red{background:var(--red);color:#fff}
+.btn.red:hover{background:#a82f20}
+.btn.ghost{border:1.5px solid currentColor}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.dark:hover{background:#000}
+.btn.full{width:100%;justify-content:center}
+.hero-img{position:relative}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.05) saturate(.9)}
+.hero-img:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,transparent 28%)}
+.stamp{position:absolute;left:-60px;bottom:60px;width:150px;height:150px;z-index:2}
+.stamp svg{width:100%;height:100%;animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stamp .c{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--stencil);font-weight:900;font-size:34px;color:var(--paper)}
+.hero-stats{display:flex;gap:36px;border-top:1px solid rgba(237,231,220,.2);padding-top:22px}
+.hero-stats div b{display:block;font-family:var(--stencil);font-size:38px;font-weight:900;line-height:1}
+.hero-stats div span{color:#a99f91}
+
+/* marquee */
+.marquee{background:var(--kraft);border-block:1.5px solid var(--ink);overflow:hidden;white-space:nowrap}
+.marquee .t{display:inline-flex;gap:38px;padding:14px 0;animation:mq 38s linear infinite;font-family:var(--stencil);font-weight:900;font-size:26px;text-transform:uppercase}
+.marquee .t span:nth-child(even){color:var(--red)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:96px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(48px,6.5vw,96px)}
+.sec-head p{max-width:420px;color:var(--muted)}
+.eyebrow{display:inline-block;margin-bottom:14px;color:var(--red)}
+
+/* gift finder */
+.gifts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gift{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:var(--paper2);text-align:left;isolation:isolate}
+.gift img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;transition:transform .5s}
+.gift:hover img{transform:scale(1.06)}
+.gift .lbl{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;align-items:end}
+.gift .lbl b{font-family:var(--stencil);font-weight:900;font-size:40px;line-height:.9;text-transform:uppercase}
+.gift .arrow{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;flex:none;transition:.2s}
+.gift:hover .arrow{background:var(--red)}
+.gift.bes{background:var(--red);color:#fff}
+.gift.bes .lbl b{color:#fff}
+.gift.bes .big{position:absolute;top:18px;left:16px;right:16px;font-family:var(--stencil);font-weight:900;font-size:120px;line-height:.8;opacity:.18}
+
+/* shop */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.chip{padding:9px 16px;border-radius:999px;border:1.5px solid var(--ink);font-weight:500;font-size:14px;transition:.15s}
+.chip:hover{background:var(--paper2)}
+.chip.on{background:var(--ink);color:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 18px}
+.card{cursor:pointer}
+.card .ph{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#ebe6dd}
+.card .ph img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;transition:transform .5s, opacity .25s}
+.card:hover .ph img{transform:scale(1.05)}
+.card .tag{position:absolute;top:12px;left:12px;background:var(--ink);color:var(--paper);padding:5px 9px;border-radius:6px}
+.card .tag.red{background:var(--red)}
+.card .qa{position:absolute;right:12px;bottom:12px;background:var(--paper);border-radius:999px;padding:10px 14px;font-weight:600;font-size:13px;opacity:0;transform:translateY(8px);transition:.2s;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.card:hover .qa{opacity:1;transform:none}
+.card .qa:hover{background:var(--ink);color:var(--paper)}
+.card .meta{padding:14px 2px 0;display:flex;justify-content:space-between;gap:10px}
+.card .meta h3{font-size:16px;font-weight:600;line-height:1.25}
+.card .meta .num{color:var(--muted);display:block;margin-bottom:3px}
+.card .meta .pr{font-weight:600;white-space:nowrap}
+.sw{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.sw i{width:18px;height:18px;border-radius:50%;border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line);cursor:pointer;transition:transform .15s}
+.sw i:hover{transform:scale(1.2)}
+.sw i.on{box-shadow:0 0 0 1.5px var(--ink)}
+
+/* leather band */
+.leather{background:var(--ink);color:var(--paper)}
+.lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lcard{border-radius:18px;overflow:hidden;background:var(--ink2)}
+.lcard .tex{height:320px;overflow:hidden;position:relative}
+.lcard .tex img{position:absolute;width:340%;max-width:none;left:50%;top:50%;transform:translate(-50%,-50%);filter:contrast(1.15) saturate(1.05)}
+.lcard .tex:after{content:"";position:absolute;inset:14px;border:2px dashed rgba(237,231,220,.55);border-radius:10px}
+.lcard .body{padding:22px}
+.lcard h3{font-family:var(--stencil);font-weight:900;font-size:36px;text-transform:uppercase;line-height:.95;margin:6px 0 10px}
+.lcard p{color:#bdb3a4;font-size:15px}
+.lcard .mono{color:var(--kraft)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--ink)}
+.step{padding:28px 28px 8px 0;border-right:1px solid var(--line)}
+.step+.step{padding-left:28px}
+.step:last-child{border-right:0}
+.step .n{font-family:var(--stencil);font-weight:900;font-size:88px;line-height:.9;color:var(--red)}
+.step h3{font-size:22px;margin:10px 0 8px}
+.step p{color:var(--muted)}
+
+/* bespoke band */
+.bband{background:var(--red);color:#fff;overflow:hidden;position:relative}
+.bband .inner{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.bband h2{font-size:clamp(72px,11vw,180px)}
+.bband p{font-size:18px;max-width:460px;margin:18px 0 28px;color:#ffe3de}
+.bband .btn.dark{background:var(--ink)}
+.bband ul{list-style:none;display:grid;gap:10px}
+.bband li{display:flex;gap:14px;align-items:center;border-bottom:1px solid rgba(255,255,255,.3);padding:14px 0;font-size:18px;font-weight:500}
+.bband li .mono{opacity:.75;width:34px}
+
+/* care */
+.care{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.care .img{border-radius:22px;overflow:hidden;background:#ebe6dd;aspect-ratio:1}
+.care .img img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.ing{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 30px}
+.ing span{border:1.5px dashed var(--ink);border-radius:999px;padding:8px 14px;font-weight:500}
+
+/* insta */
+.insta{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.insta a{aspect-ratio:1;overflow:hidden;border-radius:10px;background:#ebe6dd}
+.insta img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;transition:transform .4s}
+.insta a:hover img{transform:scale(1.08)}
+
+footer{background:var(--ink);color:var(--paper);padding:72px 0 30px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+footer h4{margin-bottom:14px;color:var(--kraft)}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a{text-decoration:none;color:#cfc6b8}
+footer a:hover{color:#fff}
+.bigword{font-family:var(--stencil);font-weight:900;font-size:clamp(90px,21vw,330px);line-height:.8;letter-spacing:.02em;margin-top:56px;color:var(--ink2);white-space:nowrap;overflow:hidden}
+.fine{display:flex;justify-content:space-between;color:#8e8577;margin-top:18px;flex-wrap:wrap;gap:10px}
+
+/* views */
+.view{display:none}
+.view.on{display:block}
+
+/* product page */
+.pdp{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;padding:40px 0 96px}
+.crumbs{padding-top:28px;color:var(--muted)}
+.crumbs a{text-decoration:none}
+.gal{display:grid;grid-template-columns:84px 1fr;gap:14px;position:sticky;top:96px;align-self:start}
+.thumbs{display:grid;gap:10px;align-content:start}
+.thumbs button{border-radius:10px;overflow:hidden;background:#ebe6dd;aspect-ratio:1;border:2px solid transparent}
+.thumbs button.on{border-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.main-ph{border-radius:22px;overflow:hidden;background:#ebe6dd;aspect-ratio:1}
+.main-ph img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.pinfo h1{font-size:clamp(46px,5vw,76px);margin:8px 0 12px}
+.pinfo .price{font-size:26px;font-weight:700;margin-bottom:16px}
+.pinfo .desc{color:var(--muted);margin-bottom:26px}
+.opt{border-top:1px solid var(--line);padding:18px 0}
+.opt .lab{display:flex;justify-content:space-between;margin-bottom:12px}
+.opt .lab b{font-weight:600}
+.vsw{display:flex;gap:10px;flex-wrap:wrap}
+.vsw button{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font-size:14px;font-weight:500;transition:.15s}
+.vsw button i{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.vsw button.on{border-color:var(--ink);background:#fff}
+.thread{display:flex;gap:8px;flex-wrap:wrap}
+.thread button{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);position:relative}
+.thread button.on:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--ink)}
+.field{display:flex;gap:10px}
+input[type=text],input[type=date],input[type=email],textarea,select{font:inherit;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;width:100%;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--ink);outline-offset:1px}
+.mono-in{text-transform:uppercase;letter-spacing:.3em;font-family:var(--mono)}
+.qty{display:flex;align-items:center;border:1.5px solid var(--ink);border-radius:999px}
+.qty button{width:44px;height:52px;font-size:20px}
+.qty span{min-width:22px;text-align:center;font-weight:600}
+.buy{display:flex;gap:10px;margin-top:22px}
+.buy .btn{flex:1;justify-content:center}
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.perks div{background:var(--paper2);border-radius:12px;padding:12px 14px;font-size:14px}
+.perks b{display:block}
+.bespoke-link{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding:18px;border-radius:14px;border:1.5px dashed var(--red);color:var(--red);text-decoration:none;font-weight:600}
+.bespoke-link:hover{background:rgba(193,58,41,.06)}
+.specs{margin-top:26px;display:grid;gap:0}
+.specs div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.specs span:first-child{color:var(--muted)}
+
+/* bespoke builder */
+.bhero{background:var(--red);color:#fff;padding:64px 0 54px}
+.bhero h1{font-size:clamp(70px,11vw,170px)}
+.bhero p{max-width:560px;font-size:18px;color:#ffe3de;margin-top:18px}
+.bsteps-nav{display:flex;gap:6px;margin-top:30px;flex-wrap:wrap}
+.bsteps-nav span{padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.45)}
+.builder{display:grid;grid-template-columns:1fr 460px;gap:48px;padding:56px 0 96px}
+.bstep{border-top:1.5px solid var(--ink);padding:26px 0 34px}
+.bstep h3{display:flex;gap:14px;align-items:baseline;font-size:24px;margin-bottom:6px}
+.bstep h3 .mono{color:var(--red);font-size:13px}
+.bstep>p{color:var(--muted);margin-bottom:18px}
+.pieces{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.piece{border:1.5px solid var(--line);border-radius:14px;padding:10px;text-align:left;background:#f4f0e9;transition:.15s}
+.piece:hover{border-color:var(--ink)}
+.piece.on{border-color:var(--ink);background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
+.piece .im{aspect-ratio:1;border-radius:9px;overflow:hidden;background:#ebe6dd;margin-bottom:8px;display:grid;place-items:center}
+.piece .im img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.piece b{font-size:13.5px;display:block;line-height:1.2}
+.piece small{color:var(--muted)}
+.leathers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.leath{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;background:#fff}
+.leath .c{height:64px}
+.leath div.t{padding:9px 11px}
+.leath b{font-size:13.5px;display:block}
+.leath small{color:var(--muted);font-size:12px}
+.leath.on{box-shadow:0 0 0 2.5px var(--ink);border-color:var(--ink)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{padding:11px 16px;border-radius:12px;border:1.5px solid var(--line);font-weight:500;background:#f4f0e9}
+.seg button.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.upload{border:1.5px dashed var(--ink);border-radius:12px;padding:18px;display:flex;align-items:center;gap:12px;cursor:pointer;background:#f4f0e9}
+.upload input{display:none}
+.preview{position:sticky;top:96px;align-self:start;background:var(--ink);color:var(--paper);border-radius:24px;overflow:hidden}
+.preview .stage{background:radial-gradient(circle at 50% 40%,#3a332c,#151311 70%);height:380px;display:grid;place-items:center;position:relative}
+.preview .stage .badge{position:absolute;top:16px;left:16px;color:var(--kraft)}
+.preview .stage .one{position:absolute;top:12px;right:16px;font-family:var(--stencil);font-weight:900;font-size:30px;color:var(--red)}
+.preview svg.item{width:76%;height:86%;filter:drop-shadow(0 26px 30px rgba(0,0,0,.55));transition:.3s}
+.summary{padding:22px 24px 26px}
+.summary dl{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;font-size:14px;margin-bottom:18px}
+.summary dt{color:#9a907f}
+.summary dd{text-align:right;font-weight:500}
+.summary .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(237,231,220,.2);padding-top:16px;margin-bottom:16px}
+.summary .tot b{font-size:30px;font-family:var(--stencil);font-weight:900}
+.summary .note{font-size:13px;color:#a99f91;margin-top:12px}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(21,19,17,.5);opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--paper);z-index:61;transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.dh h3{font-family:var(--stencil);font-weight:900;font-size:34px;text-transform:uppercase}
+.x{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);font-size:18px}
+.items{flex:1;overflow:auto;padding:10px 22px}
+.li{display:grid;grid-template-columns:76px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.li .im{width:76px;height:76px;border-radius:10px;overflow:hidden;background:#ebe6dd}
+.li .im img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.li .im.svg{background:var(--ink);display:grid;place-items:center}
+.li h4{font-size:15px;line-height:1.25}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+.li .rm{color:var(--muted);font-size:12.5px;text-decoration:underline;margin-top:6px}
+.li .p{font-weight:600}
+.empty{text-align:center;padding:60px 10px;color:var(--muted)}
+.empty b{display:block;font-family:var(--stencil);font-size:44px;color:var(--ink);text-transform:uppercase;margin-bottom:8px}
+.df{padding:20px 22px;border-top:1px solid var(--line);background:var(--paper2)}
+.df .row{display:flex;justify-content:space-between;margin-bottom:6px}
+.df .row.t{font-size:20px;font-weight:700;margin:8px 0 14px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);background:var(--ink);color:var(--paper);padding:14px 20px;border-radius:999px;z-index:80;transition:.3s;font-weight:500;display:flex;gap:10px;align-items:center}
+.toast.on{transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;display:grid;place-items:center;z-index:90;padding:20px;pointer-events:none;opacity:0;transition:.2s}
+.modal.on{opacity:1;pointer-events:auto;background:rgba(21,19,17,.55)}
+.modal .box{background:var(--paper);border-radius:22px;max-width:520px;width:100%;padding:30px}
+.modal h3{font-family:var(--stencil);font-weight:900;font-size:48px;text-transform:uppercase;line-height:.9;margin-bottom:12px}
+.modal p{color:var(--muted);margin-bottom:12px}
+
+@media (max-width:1000px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .gifts{grid-template-columns:repeat(2,1fr)}
+  .lgrid,.steps{grid-template-columns:1fr}
+  .step,.step+.step{padding:24px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .hero-grid{grid-template-columns:1fr;max-height:none}
+  .hero-img{height:56vh}
+  .hero-img:after{background:linear-gradient(0deg,transparent 60%,var(--ink) 100%)}
+  .stamp{left:auto;right:20px;bottom:auto;top:-70px;width:120px;height:120px}
+  .bband .inner,.care,.pdp,.builder{grid-template-columns:1fr}
+  .gal{position:static}
+  .preview{position:relative;top:0;order:-1}
+  .pieces,.leathers{grid-template-columns:repeat(2,1fr)}
+  .insta{grid-template-columns:repeat(3,1fr)}
+  .fgrid{grid-template-columns:1fr 1fr}
+  nav.main{display:none}
+  nav.main.open{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--paper);padding:16px 28px 24px;border-bottom:1px solid var(--line);gap:6px}
+  nav.main.open a{font-size:22px;font-family:var(--stencil);font-weight:900;text-transform:uppercase}
+  .menu-t{display:block;font-weight:600}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  section{padding:64px 0}
+  .grid{gap:22px 12px}
+  .card .qa{opacity:1;transform:none;padding:8px 11px;font-size:12px}
+  .hero-stats{gap:22px}
+  .hero-copy{padding:40px 0}
+  .gal{grid-template-columns:1fr}
+  .thumbs{grid-template-columns:repeat(5,1fr);order:2}
+  .row2{grid-template-columns:1fr}
+  .preview .stage{height:300px}
+  .bagbtn .lbl{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="announce mono">Christmas orders open — <b>free monogramming</b> on every wallet · Bespoke one-offs now taking commissions</div>
+
+<header class="site">
+  <div class="wrap hdr">
+    <button class="menu-t" onclick="document.querySelector('nav.main').classList.toggle('open')" aria-label="Menu">Menu</button>
+    <a href="#/" class="logo" aria-label="Kjøtt Supply Co. home"><span class="k">KJØTT</span><span class="s">SUPPLY CO.</span></a>
+    <nav class="main">
+      <a href="#/shop" data-nav="shop">Shop</a>
+      <a href="#/bespoke" data-nav="bespoke">Bespoke</a>
+      <a href="#/" data-jump="leather">The Leather</a>
+      <a href="#/" data-jump="care">Care</a>
+      <a href="#/" data-jump="contact">Contact</a>
+    </nav>
+    <button class="bagbtn" onclick="openBag()"><span class="lbl">Bag</span><span class="n" id="bagN">0</span></button>
+  </div>
+</header>
+
+<!-- ============ HOME ============ -->
+<main id="v-home" class="view">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="mono" style="color:var(--kraft)">Est. leather workshop · Hand-cut · Saddle-stitched</span>
+        <h1 class="stencil">Made<br>by hand.<br><span class="r">Built</span><br>to last.</h1>
+        <div>
+          <p class="lede">Wallets, card holders and everyday carry, cut from whole hides of Horween and Badalassi leather and stitched by hand, one piece at a time.</p>
+          <div class="cta-row" style="margin-top:26px">
+            <a href="#/shop" class="btn red">Shop the collection →</a>
+            <a href="#/bespoke" class="btn ghost">Commission a one-off</a>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div><b>100%</b><span>Hand stitched</span></div>
+          <div><b>3</b><span>Ingredient balm</span></div>
+          <div><b>1/1</b><span>Bespoke pieces</span></div>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img id="heroImg" alt="Kjøtt card wallets loaded with cards on a wooden bench">
+        <div class="stamp" aria-hidden="true">
+          <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+            <circle cx="100" cy="100" r="98" fill="#C13A29"/>
+            <text font-family="JetBrains Mono" font-size="15.5" font-weight="600" fill="#EDE7DC" letter-spacing="3.2"><textPath href="#circ">HAND STITCHED · ONE AT A TIME · HAND STITCHED · ONE AT A TIME ·</textPath></text>
+          </svg>
+          <div class="c">KJ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="t" id="mq"></div></div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="mono eyebrow">The Christmas edit</span><h2 class="stencil">Gifts sorted.</h2></div>
+        <p>Every wallet can be monogrammed for free — the easiest way to make a gift feel like it was made for them. Because it was.</p>
+      </div>
+      <div class="gifts" id="gifts"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="mono eyebrow">Shop</span><h2 class="stencil">The collection.</h2></div>
+        <a href="#/shop" class="btn dark">View everything →</a>
+      </div>
+      <div class="grid" id="homeGrid"></div>
+    </div>
+  </section>
+
+  <section class="leather" id="leather">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="mono eyebrow" style="color:var(--kraft)">Materials</span><h2 class="stencil">Know your<br>leather.</h2></div>
+        <p style="color:#bdb3a4">We cut from complete hides, so marks and scars from the animal stay in. We work them in thoughtfully — they're the history of the material, and why no two pieces are the same.</p>
+      </div>
+      <div class="lgrid" id="lgrid"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><div><span class="mono eyebrow">Process</span><h2 class="stencil">How it's made.</h2></div></div>
+      <div class="steps">
+        <div class="step"><div class="n">01</div><h3>Cut from the whole hide</h3><p>Every panel is hand-cut and placed by eye, so the grain, marks and character of the hide end up exactly where they should.</p></div>
+        <div class="step"><div class="n">02</div><h3>Saddle-stitched by hand</h3><p>Two needles, one Ritza Tigre thread. A saddle stitch won't unravel if a stitch breaks — it's the strongest way to hold leather together.</p></div>
+        <div class="step"><div class="n">03</div><h3>Finished with our own balm</h3><p>Every piece gets a coat of our house balm before it leaves the bench, so it starts building patina from day one.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bband">
+    <div class="wrap inner">
+      <div>
+        <span class="mono" style="opacity:.8">Bespoke commissions</span>
+        <h2 class="stencil" style="margin-top:12px">One<br>of one.</h2>
+        <p>Anything we make can be made just for you. Pick the piece, the leather, the thread and the initials — or bring us an idea that doesn't exist yet.</p>
+        <a href="#/bespoke" class="btn dark">Start your commission →</a>
+      </div>
+      <ul>
+        <li><span class="mono">01</span>Choose your piece — or describe a new one</li>
+        <li><span class="mono">02</span>Pick leather, thread and logo</li>
+        <li><span class="mono">03</span>Add a monogram and any notes</li>
+        <li><span class="mono">04</span>We confirm price and lead time before cutting</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="care">
+    <div class="wrap care">
+      <div class="img"><img id="careImg" alt="Kjøtt leather balm tin, open"></div>
+      <div>
+        <span class="mono eyebrow">Care</span>
+        <h2 class="stencil" style="font-size:clamp(56px,7vw,104px)">Three<br>ingredients.<br>That's it.</h2>
+        <p style="color:var(--muted);margin-top:18px;max-width:460px">The same balm we've used on every piece since day one. It feeds and hydrates the leather, adds water resistance and still lets a natural patina come through.</p>
+        <div class="ing"><span>Organic beeswax</span><span>Organic cocoa butter</span><span>Sweet almond oil</span></div>
+        <div class="cta-row">
+          <button class="btn dark" onclick="quickAdd('balm',1)">Add 4oz tin — £18</button>
+          <button class="btn ghost" onclick="quickAdd('balm',0)">1oz — £7.50</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0" id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="mono eyebrow">@kjottsupplyco</span><h2 class="stencil">On the bench.</h2></div>
+        <a class="btn ghost" href="https://www.instagram.com/kjottsupplyco/" target="_blank" rel="noopener">Follow on Instagram ↗</a>
+      </div>
+      <div class="insta" id="insta"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ SHOP ============ -->
+<main id="v-shop" class="view">
+  <section style="padding-top:56px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="mono eyebrow">All products</span><h2 class="stencil">Shop.</h2></div>
+        <p>Every model comes in a range of leathers. Tap a swatch to see it, or go bespoke for anything that's not listed.</p>
+      </div>
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="shopGrid"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ PRODUCT ============ -->
+<main id="v-product" class="view"><div class="wrap" id="pdp"></div></main>
+
+<!-- ============ BESPOKE ============ -->
+<main id="v-bespoke" class="view">
+  <div class="bhero">
+    <div class="wrap">
+      <span class="mono" style="opacity:.85">Bespoke commissions</span>
+      <h1 class="stencil" style="margin-top:10px">Make it<br>yours.</h1>
+      <p>Build your piece below and watch it come together. We'll confirm the final price and lead time with you before a single cut is made.</p>
+      <div class="bsteps-nav mono"><span>01 Piece</span><span>02 Leather</span><span>03 Thread</span><span>04 Logo</span><span>05 Monogram</span><span>06 Details</span></div>
+    </div>
+  </div>
+  <div class="wrap builder">
+    <div>
+      <div class="bstep"><h3><span class="mono">01</span>Choose your piece</h3><p>Start from one of our models — or tell us about something new.</p><div class="pieces" id="bPieces"></div>
+        <div id="bOther" style="display:none;margin-top:14px"><textarea id="bOtherTxt" rows="3" placeholder="Describe your idea — size, what it needs to hold, how you'll carry it…"></textarea></div>
+      </div>
+      <div class="bstep"><h3><span class="mono">02</span>Pick your leather</h3><p>Each hide is different. Expect natural marks — they're part of the piece.</p><div class="leathers" id="bLeather"></div></div>
+      <div class="bstep"><h3><span class="mono">03</span>Thread colour</h3><p>Ritza Tigre thread, saddle-stitched by hand.</p><div class="thread" id="bThread"></div></div>
+      <div class="bstep"><h3><span class="mono">04</span>Logo</h3><p>How (or whether) the Kjøtt mark appears.</p><div class="seg" id="bLogo"></div></div>
+      <div class="bstep"><h3><span class="mono">05</span>Monogram <span class="mono" style="color:var(--muted)">free</span></h3><p>Up to three initials, hand-stamped.</p>
+        <div class="row2"><input type="text" id="bMono" class="mono-in" maxlength="3" placeholder="e.g. JMK"><select id="bMonoPos"><option>Front, bottom corner</option><option>Inside, centre</option><option>Back, centre</option></select></div>
+      </div>
+      <div class="bstep"><h3><span class="mono">06</span>The details</h3><p>Anything else we should know. Sizes, a reference photo, a date you need it by.</p>
+        <textarea id="bNotes" rows="4" placeholder="e.g. Extra slot for a travel card, gift for my brother's 40th…"></textarea>
+        <div class="row2" style="margin-top:12px">
+          <label class="upload"><input type="file" id="bFile" accept="image/*"><span style="font-size:22px">＋</span><span id="bFileLbl">Add a reference photo</span></label>
+          <div><label class="mono" style="display:block;margin-bottom:6px;color:var(--muted)">Needed by (optional)</label><input type="date" id="bDate"></div>
+        </div>
+        <div class="row2" style="margin-top:12px"><input type="text" id="bName" placeholder="Your name"><input type="email" id="bEmail" placeholder="Email for your quote"></div>
+      </div>
+    </div>
+    <aside class="preview">
+      <div class="stage"><span class="mono badge">Live preview</span><span class="one">1/1</span><div id="bSvg" style="width:100%;height:100%;display:grid;place-items:center"></div></div>
+      <div class="summary">
+        <dl id="bSum"></dl>
+        <div class="tot"><span>Estimated from</span><b id="bTot">£45</b></div>
+        <button class="btn red full" onclick="addBespoke()">Add commission to bag</button>
+        <p class="note">The price shown is the starting point for this piece. Premium leathers and new designs are quoted individually — we'll confirm the total and lead time with you before anything is made.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a href="#/" class="logo" style="align-items:flex-start;color:var(--paper)"><span class="k">KJØTT</span><span class="s" style="padding-left:0">SUPPLY CO.</span></a>
+        <p style="color:#a99f91;margin-top:16px;max-width:320px">Hand-cut, hand-stitched leather goods. Small batches, one-off commissions, built to outlast you.</p></div>
+      <div><h4 class="mono">Shop</h4><ul><li><a href="#/shop" onclick="setFilter('Card holders')">Card holders</a></li><li><a href="#/shop" onclick="setFilter('Wallets')">Wallets</a></li><li><a href="#/shop" onclick="setFilter('Accessories')">Accessories</a></li><li><a href="#/shop" onclick="setFilter('Care')">Care</a></li></ul></div>
+      <div><h4 class="mono">Workshop</h4><ul><li><a href="#/bespoke">Bespoke</a></li><li><a href="#/" data-jump="leather">The leather</a></li><li><a href="https://www.kjottsupplyco.com/stockists" target="_blank" rel="noopener">Stockists</a></li></ul></div>
+      <div><h4 class="mono">Say hello</h4><ul><li><a href="https://www.instagram.com/kjottsupplyco/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.kjottsupplyco.com/contact" target="_blank" rel="noopener">Contact</a></li></ul></div>
+    </div>
+    <div class="bigword">KJØTT SUPPLY</div>
+    <div class="fine mono"><span>© Kjøtt Supply Co.</span><span>Prices in GBP</span></div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" onclick="closeBag()"></div>
+<aside class="drawer" id="drawer" aria-label="Your bag">
+  <div class="dh"><h3>Your bag</h3><button class="x" onclick="closeBag()" aria-label="Close">✕</button></div>
+  <div class="items" id="items"></div>
+  <div class="df" id="df"></div>
+</aside>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal" onclick="if(event.target===this)this.classList.remove('on')"><div class="box" id="modalBox"></div></div>
+
+<script>
+const IMG=(id,w=900,h=w)=>`https://static.wixstatic.com/media/359c5d_${id}~mv2.jpg/v1/fill/w_${w},h_${h},al_c,q_85,enc_auto/k.jpg`;
+const gbp=n=>'£'+(Number.isInteger(n)?n:n.toFixed(2));
+
+const LEATHER_INFO={
+  'Pueblo':'Badalassi Carlo, Tuscany. Rugged and elegant with a rustic, slightly hairy surface that burnishes to a deep patina.',
+  'Horween':'Horween, Chicago. A heritage tannery whose hard-wearing leathers age beautifully with use.'
+};
+const THREADS=[['Black','#141414'],['Brown','#5a3a22'],['White','#f4f1ea'],['Natural','#e2d1ac'],['Grey','#8d8d8d'],['Red','#c0282d'],['Blue','#2f55a4'],['Beetroot','#7a1f3d']];
+
+const P=[
+ {id:'005',num:'005',name:'Vertical Minimalist Card Holder',cat:'Card holders',price:45,cap:'6+ cards',shape:'v',
+  desc:'Three slim pockets — two cards front, two in the middle, two in the back — plus room for folded notes. Small enough for a night out, tough enough for every day.',
+  v:[['Pueblo Nero','#23201d','1bb7c6b814344fb9ad94766dda213ee5',['77468991e6474c55b0fab7b40d616667']],['Pueblo Navy','#2a3446','9ad70f32bf4a4937aa5466a724c41960',['06a21986cbdb4c178717799c32b4b502']],['Pueblo Papavero','#c13a29','911048fbbd7e4a50bf79e77ef52134bc',['1f884ce51eda4084849e34e509f19759','e1e3209623b849f49300d5653fc611bd']],['Horween Natural','#a8642f','a1bfac08f2e547e09f77ba1d0b74d45a',['4a4b680b28f84f938309bf92a070e13e']],['Horween Dublin Natural · Long logo','#b8743c','03d3d648d90e4544ac636d0b4b1926a0',[]]]},
+ {id:'008',num:'008',name:'Horizontal Minimalist Card Holder',cat:'Card holders',price:45,cap:'6+ cards',shape:'h',
+  desc:'Our minimalist in landscape. Three pockets, six-plus cards and folded notes, in a shape that sits flat in a jacket or front pocket.',
+  v:[['Horween Dublin Natural','#b0713a','f0a92bcf58f046feb8ea592a820a6273',[]],['Pueblo Nero','#23201d','f8833f53e5df4833bb96c7dbe5d0c7f5',[]],['Pueblo Navy','#2a3446','95dbeb82b6064b1797298fe860147bf8',[]],['Pueblo Papavero','#c13a29','47d28b9658fc474594d11ce297cc33a6',[]],['Horween Dublin Natural · Long logo','#b8743c','ded933790500424f8f58ab76a8405b0b',[]]]},
+ {id:'010',num:'010',name:'Vertical Card Holder',cat:'Card holders',price:45,cap:'5+ cards',shape:'v',
+  desc:'A deeper main pocket for four-plus cards and a quick-access slot on the back for the one you use most.',
+  v:[['Horween Natural','#a8642f','a69570b123e24e37956e9a383edb1e21',[]],['Pueblo Nero','#23201d','fc269325e84b4ccb9da8cff6d2ebc916',[]],['Pueblo Navy','#2a3446','d6e67a7a267f4344a4eb5807ba9b7fda',[]],['Pueblo Papavero','#c13a29','f1eec7177d0b46c3913062e242754e73',[]]]},
+ {id:'017',num:'017',name:'3 Pocket Card Wallet',cat:'Wallets',price:30,cap:'6+ cards',shape:'h',
+  desc:'A three-pocket bifold made for everyday carry, with space for six-plus cards and folded notes. Finished with our street logo.',
+  v:[['Horween Dublin Natural','#b0713a','be3a250372654f01b8ad11253b9578aa',['029468f321e6459ea4902a4d5e83ae47']]]},
+ {id:'020',num:'020',name:'4 Pocket Card Wallet',cat:'Wallets',price:50,cap:'8+ cards',shape:'h',tag:'Last one',
+  desc:'Four pockets, eight-plus cards and notes. Horween Dublin Natural stitched in beetroot thread with the street logo — the last one in this style.',
+  v:[['Horween Dublin · Beetroot thread','#b0713a','2df92c39afb84b7bb9baaafe1d4a4ed5',[]]]},
+ {id:'021',num:'021',name:'4 Pocket Bifold',cat:'Wallets',price:65,cap:'8+ cards',shape:'h',
+  desc:'Our biggest wallet. Four pockets fit eight-plus cards and folded notes, in Horween Dublin that only gets better as it ages.',
+  v:[['Horween Dublin · Stacked logo','#b0713a','1dd82444665a4b3bb3814a6de9548e78',[]],['Horween Dublin · Long logo','#b8743c','2eecce9b1a5548fa9991d574a4c9c5bc',[]]]},
+ {id:'glasses',num:'GC',name:'Glasses Case — Formal',cat:'Accessories',price:55,cap:'1 pair',shape:'g',
+  desc:'A structured snap-close case in Horween Cognac, hand-cut and saddle-stitched to protect your glasses for years.',
+  v:[['Horween Cognac','#8a4a22','d7a1856f910945c0a006e7a0e865d09b',[]]]},
+ {id:'fob',num:'KF',name:'Key Fob',cat:'Accessories',price:15,cap:'Keys',shape:'f',
+  desc:'A leather key fob with a heavy-duty clip and split ring. Pick your colour — or grab a few, they make great stocking fillers.',
+  v:[['London Tan','#b06a35','a3c843e450d1431dac8dc3aeab47680c',[]],['Whiskey','#8c4f24','384c7b55143849ddb82c0d8be34e18f2',[]],['Black','#1d1b19','f4c5d6e2a6dd4f149def3d904aa9ce7a',[]],['Navy','#26324a','91163394a0a94e6886393460108ba7cd',[]],['Royal Blue','#2b4fa0','d2fe346f973946e181b25d0fd59d05bf',[]],['Baby Blue','#8fb3d6','cbb6be0c0bfe48a49717757de019306e',[]],['Grey','#8a8a86','21d577d74ec64bad98ec9f45d112a584',[]],['Yellow','#e1b52b','8cfb104612a747819a4e9968de36cf94',[]]]},
+ {id:'cable',num:'CW',name:'Cable Wraps — 3 Pack',cat:'Accessories',price:10,cap:'3 wraps',shape:'f',
+  desc:'Keep headphones and chargers tangle-free. Each pack is a random mix of offcuts from Horween Shell Cordovan, Dublin, Chromexcel and Badalassi Pueblo — so every set is different.',
+  v:[['Mixed leathers','#7a4a2a','9407d7faf6f94e9c87d369291b250da9',[]]]},
+ {id:'balm',num:'LB',name:'Leather Balm',cat:'Care',price:18,cap:'',shape:'b',
+  desc:'Organic beeswax, organic cocoa butter and sweet almond oil. That\'s it. Feeds, hydrates and protects, while still letting a natural patina develop.',
+  v:[['1oz tin','#e9d98a','56aa577112334b6785d681162b8b783a',[],7.5],['4oz tin','#e9d98a','e54448db6fb74bd5a93613317d8b0e83',[],18]],noCustom:true},
+ {id:'journal',num:'AJ',name:'Adventure Journal — 3 Pack',cat:'Notebooks',price:10,cap:'A6',shape:'n',
+  desc:'Three 48-page A6 books from Erdö Creative — plain, squared and lined — on recycled paper. Pocket-sized, and made to slip into a leather notebook cover.',
+  v:[['Standard','#c9b48e','42b5d2067e7e49bc8e5545d590b68784',[]],['Limited Edition · numbered','#5b7a8f','54a4dfa2e25d4d179025611322a5e827',[]]],noCustom:true},
+ {id:'notepads',num:'EN',name:'Erdö Notepads — 4 Pack',cat:'Notebooks',price:12,cap:'4 pads',shape:'n',
+  desc:'Four recycled notepads from Erdö Creative. Slight colour variation from pack to pack comes from the recycled materials.',
+  v:[['4 pack','#c9b48e','4fc9507fbf2c453a85b14ee43deb1839',[]]],noCustom:true},
+];
+const byId=id=>P.find(p=>p.id===id);
+const vprice=(p,i)=>p.v[i][4]??p.price;
+
+/* ---------- state ---------- */
+let bag=[];try{bag=JSON.parse(localStorage.getItem('kjott_bag')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('kjott_bag',JSON.stringify(bag))}catch(e){}};
+let filter='All';
+const cardVar={};
+
+/* ---------- render: cards ---------- */
+function card(p){
+  const vi=cardVar[p.id]||0, v=p.v[vi];
+  const from=p.v.some(x=>x[4]!=null)?'From '+gbp(Math.min(...p.v.map((x,i)=>vprice(p,i)))):gbp(vprice(p,vi));
+  return `<article class="card" onclick="go('#/product/${p.id}')">
+    <div class="ph"><img loading="lazy" src="${IMG(v[2],700)}" alt="${p.name} in ${v[0]}">
+      ${p.tag?`<span class="tag red mono">${p.tag}</span>`:p.v.length>1?`<span class="tag mono">${p.v.length} options</span>`:''}
+      <button class="qa" onclick="event.stopPropagation();quickAdd('${p.id}',${vi})">+ Add</button></div>
+    <div class="meta"><div><span class="mono num">${p.num} · ${p.cat}</span><h3>${p.name}</h3></div><span class="pr">${from}</span></div>
+    ${p.v.length>1?`<div class="sw">${p.v.map((x,i)=>`<i title="${x[0]}" class="${i===vi?'on':''}" style="background:${x[1]}" onclick="event.stopPropagation();cardVar['${p.id}']=${i};renderGrids()"></i>`).join('')}</div>`:''}
+  </article>`;
+}
+const CATS=['All','Card holders','Wallets','Accessories','Care','Notebooks','Under £20','Under £50'];
+function renderGrids(){
+  document.getElementById('homeGrid').innerHTML=['005','021','fob','008'].map(id=>card(byId(id))).join('');
+  document.getElementById('filters').innerHTML=CATS.map(c=>`<button class="chip ${c===filter?'on':''}" onclick="setFilter('${c}')">${c}</button>`).join('')+`<a class="chip" href="#/bespoke" style="border-color:var(--red);color:var(--red);text-decoration:none">✦ Bespoke</a>`;
+  const list=P.filter(p=>filter==='All'||p.cat===filter||(filter==='Under £20'&&Math.min(...p.v.map((x,i)=>vprice(p,i)))<20)||(filter==='Under £50'&&Math.min(...p.v.map((x,i)=>vprice(p,i)))<50));
+  document.getElementById('shopGrid').innerHTML=list.map(card).join('');
+}
+function setFilter(c){filter=c;renderGrids();if(!location.hash.startsWith('#/shop'))go('#/shop')}
+
+/* ---------- home bits ---------- */
+document.getElementById('heroImg').src=IMG('257b27a5fa2d4b5b9ebd1367eb151a48',1400,1400);
+document.getElementById('careImg').src=IMG('e54448db6fb74bd5a93613317d8b0e83',1000);
+const mqWords=['Hand stitched','Horween','Badalassi Carlo','Ritza Tigre','Saddle stitch','Free monogramming','Bespoke 1/1','Made to patina'];
+document.getElementById('mq').innerHTML=[...mqWords,...mqWords,...mqWords,...mqWords].map(w=>`<span>${w}</span><span>✦</span>`).join('');
+document.getElementById('gifts').innerHTML=[
+  ['Under £20','a3c843e450d1431dac8dc3aeab47680c',"setFilter('Under £20')"],
+  ['Under £50','911048fbbd7e4a50bf79e77ef52134bc',"setFilter('Under £50')"],
+  ['The big one','1dd82444665a4b3bb3814a6de9548e78',"go('#/product/021')"],
+].map(([t,img,fn])=>`<button class="gift" onclick="${fn}"><img src="${IMG(img,700,875)}" alt=""><div class="lbl"><b>${t}</b><span class="arrow">→</span></div></button>`).join('')+
+`<button class="gift bes" onclick="go('#/bespoke')"><div class="big">1/1</div><div class="lbl"><b>Totally<br>bespoke</b><span class="arrow" style="background:#fff;color:var(--red)">→</span></div></button>`;
+document.getElementById('lgrid').innerHTML=[
+  ['Horween Dublin','Chicago, USA','f0a92bcf58f046feb8ea592a820a6273','A waxy, pull-up leather from one of America\'s oldest tanneries. Starts honey-tan and darkens to a rich, glowing patina.'],
+  ['Badalassi Pueblo','Tuscany, Italy','911048fbbd7e4a50bf79e77ef52134bc','Vegetable-tanned with a rugged, sanded surface that burnishes smooth where you touch it. In Nero, Navy and Papavero red.'],
+  ['Ritza Tigre','Saddle stitch','1bb7c6b814344fb9ad94766dda213ee5','A braided, waxed polyester thread that won\'t rot or fray, hand-sewn in a saddle stitch. Pick from eight colours.'],
+].map(([t,s,img,p])=>`<div class="lcard"><div class="tex"><img src="${IMG(img,1200)}" alt="${t} leather texture close-up"></div><div class="body"><span class="mono">${s}</span><h3>${t}</h3><p>${p}</p></div></div>`).join('');
+document.getElementById('insta').innerHTML=['257b27a5fa2d4b5b9ebd1367eb151a48','e1e3209623b849f49300d5653fc611bd','9407d7faf6f94e9c87d369291b250da9','2eecce9b1a5548fa9991d574a4c9c5bc','d7a1856f910945c0a006e7a0e865d09b','06a21986cbdb4c178717799c32b4b502']
+  .map(i=>`<a href="https://www.instagram.com/kjottsupplyco/" target="_blank" rel="noopener"><img loading="lazy" src="${IMG(i,500)}" alt="Kjøtt on Instagram"></a>`).join('');
+
+/* ---------- product page ---------- */
+let pd={};
+function renderPDP(id){
+  const p=byId(id); if(!p){go('#/shop');return}
+  pd={id,vi:cardVar[id]||0,thread:null,mono:'',qty:1,img:0};
+  drawPDP();
+}
+function drawPDP(){
+  const p=byId(pd.id), v=p.v[pd.vi], imgs=[v[2],...v[3]];
+  const fam=Object.keys(LEATHER_INFO).find(k=>v[0].includes(k));
+  const custom=!p.noCustom;
+  document.getElementById('pdp').innerHTML=`
+  <div class="crumbs mono"><a href="#/shop">Shop</a> / ${p.cat} / ${p.num}</div>
+  <div class="pdp">
+    <div class="gal">
+      <div class="thumbs">${imgs.length>1?imgs.map((m,i)=>`<button class="${i===pd.img?'on':''}" onclick="pd.img=${i};drawPDP()"><img src="${IMG(m,200)}" alt=""></button>`).join(''):''}</div>
+      <div class="main-ph" style="${imgs.length>1?'':'grid-column:1/-1'}"><img src="${IMG(imgs[pd.img]||imgs[0],1300)}" alt="${p.name} in ${v[0]}"></div>
+    </div>
+    <div class="pinfo">
+      <span class="mono" style="color:var(--red)">${p.num} · ${p.cat}${p.cap?' · '+p.cap:''}</span>
+      <h1 class="stencil">${p.name}</h1>
+      <div class="price">${gbp(vprice(p,pd.vi))}</div>
+      <p class="desc">${p.desc}</p>
+      <div class="opt"><div class="lab"><b>${p.v.length>1?(custom?'Leather':'Option'):'Finish'}</b><span>${v[0]}</span></div>
+        <div class="vsw">${p.v.map((x,i)=>`<button class="${i===pd.vi?'on':''}" onclick="pd.vi=${i};pd.img=0;drawPDP()"><i style="background:${x[1]}"></i>${x[0]}${x[4]!=null?' — '+gbp(x[4]):''}</button>`).join('')}</div>
+        ${fam?`<p style="font-size:14px;color:var(--muted);margin-top:12px">${LEATHER_INFO[fam]}</p>`:''}
+      </div>
+      ${custom?`
+      <div class="opt"><div class="lab"><b>Thread colour</b><span>${pd.thread||'As pictured'}</span></div>
+        <div class="thread">${THREADS.map(([n,c])=>`<button title="${n}" class="${pd.thread===n?'on':''}" style="background:${c}" onclick="pd.thread=pd.thread==='${n}'?null:'${n}';drawPDP()"></button>`).join('')}</div></div>
+      <div class="opt"><div class="lab"><b>Free monogram</b><span>Up to 3 initials</span></div>
+        <input type="text" class="mono-in" maxlength="3" placeholder="Optional" value="${pd.mono}" oninput="pd.mono=this.value.toUpperCase()"></div>`:''}
+      <div class="buy"><div class="qty"><button onclick="pd.qty=Math.max(1,pd.qty-1);drawPDP()" aria-label="Less">−</button><span>${pd.qty}</span><button onclick="pd.qty++;drawPDP()" aria-label="More">+</button></div>
+        <button class="btn red" onclick="addPDP()">Add to bag — ${gbp(vprice(p,pd.vi)*pd.qty)}</button></div>
+      ${custom?`<a class="bespoke-link" href="#/bespoke?piece=${p.id}"><span>✦ Want it in a different leather, size or layout? Make it bespoke</span><span>→</span></a>`:''}
+      <div class="perks"><div><b>Hand-cut & stitched</b>Every piece made by hand</div><div><b>${custom?'Monogrammed free':'Made to last'}</b>${custom?'Your initials, no charge':'Small-batch goods'}</div></div>
+      <div class="specs">
+        ${p.cap?`<div><span>Holds</span><span>${p.cap}</span></div>`:''}
+        ${custom?`<div><span>Stitch</span><span>Hand saddle stitch, Ritza Tigre</span></div><div><span>Finish</span><span>Kjøtt house balm</span></div><div><span>Character</span><span>Natural marks from the hide kept in</span></div>`:''}
+      </div>
+    </div>
+  </div>`;
+}
+function addPDP(){
+  const p=byId(pd.id),v=p.v[pd.vi];
+  const opts=[v[0]];if(pd.thread)opts.push(pd.thread+' thread');if(pd.mono)opts.push('Monogram: '+pd.mono);
+  addItem({key:[p.id,pd.vi,pd.thread,pd.mono].join('|'),name:p.name,opts,price:vprice(p,pd.vi),img:v[2],qty:pd.qty});
+}
+function quickAdd(id,vi){const p=byId(id),v=p.v[vi];addItem({key:[id,vi,null,''].join('|'),name:p.name,opts:[v[0]],price:vprice(p,vi),img:v[2],qty:1})}
+
+/* ---------- bag ---------- */
+function addItem(it){
+  const ex=bag.find(b=>b.key===it.key);
+  if(ex&&!it.bespoke)ex.qty+=it.qty;else bag.push(it);
+  save();renderBag();toast(`Added — ${it.name}`);
+}
+function renderBag(){
+  const n=bag.reduce((a,b)=>a+b.qty,0);
+  document.getElementById('bagN').textContent=n;
+  const sub=bag.reduce((a,b)=>a+b.price*b.qty,0);
+  const hasB=bag.some(b=>b.bespoke);
+  document.getElementById('items').innerHTML=bag.length?bag.map((b,i)=>`
+    <div class="li"><div class="im ${b.svg?'svg':''}">${b.svg?b.svg:`<img src="${IMG(b.img,200)}" alt="">`}</div>
+      <div><h4>${b.name}</h4>${b.opts.map(o=>`<small>${o}</small>`).join('')}
+        <div style="display:flex;gap:14px;align-items:center;margin-top:6px">${b.bespoke?'':`<span class="qty" style="border-width:1px"><button style="height:30px;width:30px;font-size:15px" onclick="chg(${i},-1)">−</button><span style="font-size:13px">${b.qty}</span><button style="height:30px;width:30px;font-size:15px" onclick="chg(${i},1)">+</button></span>`}<button class="rm" onclick="chg(${i},-999)">Remove</button></div></div>
+      <div class="p">${b.bespoke?'from ':''}${gbp(b.price*b.qty)}</div></div>`).join('')
+    :`<div class="empty"><b>Nothing yet</b>Your bag is empty — go find something good.<br><br><a class="btn dark" href="#/shop" onclick="closeBag()">Shop now</a></div>`;
+  document.getElementById('df').innerHTML=bag.length?`
+    <div class="row"><span>Subtotal</span><span>${gbp(sub)}</span></div>
+    <div class="row" style="color:var(--muted);font-size:14px"><span>Shipping</span><span>Calculated at checkout</span></div>
+    ${hasB?`<p style="font-size:13px;color:var(--red);margin:8px 0">Includes a bespoke commission — we'll confirm the final price before making it.</p>`:''}
+    <div class="row t"><span>Total</span><span>${gbp(sub)}</span></div>
+    <button class="btn red full" onclick="checkout()">Checkout securely →</button>`:'';
+  document.getElementById('df').style.display=bag.length?'block':'none';
+}
+function chg(i,d){bag[i].qty+=d;if(bag[i].qty<1)bag.splice(i,1);save();renderBag()}
+function openBag(){document.getElementById('drawer').classList.add('on');document.getElementById('scrim').classList.add('on')}
+function closeBag(){document.getElementById('drawer').classList.remove('on');document.getElementById('scrim').classList.remove('on')}
+let tt;function toast(m){const t=document.getElementById('toast');t.innerHTML=`<span>✓ ${m}</span><button style="text-decoration:underline;color:var(--kraft)" onclick="openBag()">View bag</button>`;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+function checkout(){
+  document.getElementById('modalBox').innerHTML=`<span class="mono" style="color:var(--red)">Design concept</span><h3 style="margin-top:8px">Checkout goes here.</h3>
+  <p>This page is a redesign concept, so no payment is taken. On the live site this button hands the bag to a secure checkout (Shopify, Wix Stores or Stripe), with bespoke commissions arriving as an order with all the customer's choices attached.</p>
+  <button class="btn dark full" onclick="document.getElementById('modal').classList.remove('on')">Got it</button>`;
+  document.getElementById('modal').classList.add('on');
+}
+
+/* ---------- bespoke builder ---------- */
+const B_PIECES=[...P.filter(p=>!p.noCustom&&p.id!=='cable'&&p.id!=='020'),{id:'other',num:'NEW',name:'Something new',price:null,shape:'v',v:[[0,0,null]]}];
+const B_LEATHER=[
+  ['Pueblo Nero','Badalassi · Tuscany','#23201d',0],['Pueblo Navy','Badalassi · Tuscany','#2a3446',0],['Pueblo Papavero','Badalassi · Tuscany','#c13a29',0],['Horween Dublin Natural','Horween · Chicago','#b0713a',0],
+  ['Horween Cognac','Horween · Chicago','#8a4a22',0],['Horween Chromexcel','Horween · Chicago','#4a2c1d','quote'],['Shell Cordovan','Horween · Chicago','#4b1e1a','quote'],['Surprise me','Maker\'s choice','repeating-linear-gradient(45deg,#c13a29 0 12px,#b0713a 12px 24px,#23201d 24px 36px)',0],
+];
+const B_LOGO=['Stacked logo','Long logo','Street logo','No logo'];
+let bs={piece:'005',leather:0,thread:'Natural',logo:'Stacked logo'};
+function renderBuilder(){
+  document.getElementById('bPieces').innerHTML=B_PIECES.map(p=>`<button class="piece ${bs.piece===p.id?'on':''}" onclick="bs.piece='${p.id}';renderBuilder()">
+    <div class="im">${p.v[0][2]?`<img src="${IMG(p.v[0][2],300)}" alt="">`:`<span class="stencil" style="font-size:54px;color:var(--red)">+</span>`}</div>
+    <b>${p.name}</b><small>${p.price?'from '+gbp(p.price):'Quoted'}</small></button>`).join('');
+  document.getElementById('bOther').style.display=bs.piece==='other'?'block':'none';
+  document.getElementById('bLeather').innerHTML=B_LEATHER.map((l,i)=>`<button class="leath ${bs.leather===i?'on':''}" onclick="bs.leather=${i};renderBuilder()"><div class="c" style="background:${l[2]}"></div><div class="t"><b>${l[0]}</b><small>${l[1]}${l[3]?' · price on request':''}</small></div></button>`).join('');
+  document.getElementById('bThread').innerHTML=THREADS.map(([n,c])=>`<button title="${n}" class="${bs.thread===n?'on':''}" style="background:${c}" onclick="bs.thread='${n}';renderBuilder()"></button>`).join('')+`<span style="align-self:center;margin-left:8px;font-weight:500">${bs.thread}</span>`;
+  document.getElementById('bLogo').innerHTML=B_LOGO.map(l=>`<button class="${bs.logo===l?'on':''}" onclick="bs.logo='${l}';renderBuilder()">${l}</button>`).join('');
+  updatePreview();
+}
+function leatherFill(){const l=B_LEATHER[bs.leather];return l[2].startsWith('#')?l[2]:'#b0713a'}
+function itemSVG(shape,small){
+  const fill=leatherFill(), th=(THREADS.find(t=>t[0]===bs.thread)||THREADS[3])[1];
+  const mono=(document.getElementById('bMono')||{}).value?.toUpperCase()||'';
+  const logo={'Stacked logo':['KJØTT','SUPPLY CO.'],'Long logo':['KJØTT SUPPLY CO.',''],'Street logo':['KJT',''],'No logo':['','']}[bs.logo];
+  const dark=['#23201d','#2a3446','#4a2c1d','#4b1e1a'].includes(fill);
+  const emb=dark?'rgba(255,255,255,.22)':'rgba(40,20,5,.38)';
+  const defs=`<defs><filter id="grain${small?'s':''}"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .22"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <linearGradient id="sh${small?'s':''}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>`;
+  const g=small?'s':'';
+  const stitch=(d)=>`<path d="${d}" fill="none" stroke="${th}" stroke-width="2.6" stroke-dasharray="7 5" stroke-linecap="round"/>`;
+  const text=(x,y,anchor='middle')=>`${logo[0]?`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Big Shoulders Stencil Display" font-weight="900" font-size="${logo[1]?26:logo[0].length>4?17:24}" fill="${emb}" letter-spacing="2">${logo[0]}</text>`:''}${logo[1]?`<text x="${x}" y="${y+13}" text-anchor="${anchor}" font-family="Archivo" font-weight="700" font-size="7" fill="${emb}" letter-spacing="3.5">${logo[1]}</text>`:''}`;
+  const monoT=(x,y)=>mono?`<text x="${x}" y="${y}" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="15" fill="${emb}" letter-spacing="4">${mono}</text>`:'';
+  let body='';
+  if(shape==='v'){
+    body=`<path d="M40 30 h160 v280 a12 12 0 0 1 -12 12 h-136 a12 12 0 0 1 -12 -12z" fill="${fill}" filter="url(#grain${g})"/>
+      <path d="M40 30 h160 v280 a12 12 0 0 1 -12 12 h-136 a12 12 0 0 1 -12 -12z" fill="url(#sh${g})"/>
+      <path d="M40 120 l60 -28 h40 l60 28 v190 a12 12 0 0 1 -12 12 h-136 a12 12 0 0 1 -12 -12z" fill="${fill}" filter="url(#grain${g})" opacity=".97"/>
+      <path d="M40 120 l60 -28 h40 l60 28" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/>
+      ${stitch('M50 40 V308 a6 6 0 0 0 6 6 H184 a6 6 0 0 0 6 -6 V40')}
+      ${text(120,250)}${monoT(120,296)}`;
+    return `<svg class="item" viewBox="0 0 240 350" xmlns="http://www.w3.org/2000/svg">${defs}${body}</svg>`;
+  }
+  if(shape==='h'){
+    body=`<rect x="20" y="40" width="320" height="210" rx="14" fill="${fill}" filter="url(#grain${g})"/><rect x="20" y="40" width="320" height="210" rx="14" fill="url(#sh${g})"/>
+      <path d="M20 110 h320 v126 a14 14 0 0 1 -14 14 h-292 a14 14 0 0 1 -14 -14z" fill="${fill}" filter="url(#grain${g})"/>
+      <path d="M20 110 h320" stroke="rgba(0,0,0,.35)" stroke-width="2"/>
+      ${stitch('M32 50 V232 a8 8 0 0 0 8 8 H320 a8 8 0 0 0 8 -8 V50')}
+      ${text(110,200)}${monoT(270,226)}`;
+    return `<svg class="item" viewBox="0 0 360 290" xmlns="http://www.w3.org/2000/svg">${defs}${body}</svg>`;
+  }
+  if(shape==='g'){
+    body=`<rect x="20" y="60" width="340" height="160" rx="30" fill="${fill}" filter="url(#grain${g})"/><rect x="20" y="60" width="340" height="160" rx="30" fill="url(#sh${g})"/>
+      <path d="M20 90 Q190 30 360 90 L360 120 Q190 170 20 120z" fill="${fill}" filter="url(#grain${g})"/><path d="M20 120 Q190 170 360 120" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/>
+      <circle cx="190" cy="138" r="9" fill="#a88a4a" stroke="#6b5326" stroke-width="2"/>
+      ${stitch('M34 82 V196 a18 18 0 0 0 18 18 H328 a18 18 0 0 0 18 -18 V82')}
+      ${text(190,196)}${monoT(310,200)}`;
+    return `<svg class="item" viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg">${defs}${body}</svg>`;
+  }
+  // fob
+  body=`<circle cx="60" cy="60" r="34" fill="none" stroke="#9a9a96" stroke-width="7"/>
+    <rect x="70" y="40" width="250" height="44" rx="22" fill="${fill}" filter="url(#grain${g})"/><rect x="70" y="40" width="250" height="44" rx="22" fill="url(#sh${g})"/>
+    ${stitch('M92 50 H300 M92 74 H300')}<circle cx="290" cy="62" r="7" fill="#a88a4a"/>
+    <path d="M320 50 h40 l14 12 l-14 12 h-40z" fill="#8f7a45"/>
+    ${logo[0]?`<text x="190" y="68" text-anchor="middle" font-family="Big Shoulders Stencil Display" font-weight="900" font-size="17" fill="${emb}" letter-spacing="2">${mono||logo[0]}</text>`:monoT(190,68)}`;
+  return `<svg class="item" viewBox="0 0 390 124" xmlns="http://www.w3.org/2000/svg" style="width:90%">${defs}${body}</svg>`;
+}
+function curPiece(){return B_PIECES.find(p=>p.id===bs.piece)}
+function updatePreview(){
+  const p=curPiece(), l=B_LEATHER[bs.leather];
+  document.getElementById('bSvg').innerHTML=itemSVG(p.shape);
+  const mono=document.getElementById('bMono').value.toUpperCase();
+  document.getElementById('bSum').innerHTML=`<dt>Piece</dt><dd>${p.id==='other'?'New design':p.num+' '+p.name}</dd><dt>Leather</dt><dd>${l[0]}</dd><dt>Thread</dt><dd>${bs.thread}</dd><dt>Logo</dt><dd>${bs.logo}</dd><dt>Monogram</dt><dd>${mono||'—'}</dd>`;
+  document.getElementById('bTot').textContent=p.price&&!l[3]?gbp(p.price):(p.price?gbp(p.price)+' + quote':'Quote');
+}
+['bMono','bMonoPos'].forEach(id=>document.getElementById(id).addEventListener('input',updatePreview));
+document.getElementById('bFile').addEventListener('change',e=>{const f=e.target.files[0];document.getElementById('bFileLbl').textContent=f?f.name:'Add a reference photo'});
+function addBespoke(){
+  const p=curPiece(), l=B_LEATHER[bs.leather], mono=document.getElementById('bMono').value.toUpperCase();
+  const email=document.getElementById('bEmail').value.trim();
+  if(p.id==='other'&&!document.getElementById('bOtherTxt').value.trim()){toast('Tell us a little about your idea first');document.getElementById('bOtherTxt').focus();return}
+  if(!email){toast('Add your email so we can send your quote');document.getElementById('bEmail').focus();return}
+  const opts=[l[0]+' leather',bs.thread+' thread',bs.logo];
+  if(mono)opts.push('Monogram: '+mono+' ('+document.getElementById('bMonoPos').value+')');
+  const notes=(p.id==='other'?document.getElementById('bOtherTxt').value+' ':'')+document.getElementById('bNotes').value;
+  if(notes.trim())opts.push('Notes: '+notes.trim().slice(0,80)+(notes.length>80?'…':''));
+  const d=document.getElementById('bDate').value;if(d)opts.push('Needed by '+new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'}));
+  if(document.getElementById('bFile').files[0])opts.push('Reference photo attached');
+  addItem({key:'bespoke'+Date.now(),bespoke:true,name:'Bespoke — '+(p.id==='other'?'New design':p.name),opts,price:p.price||0,qty:1,svg:itemSVG(p.shape,true)});
+  setTimeout(openBag,350);
+}
+
+/* ---------- router ---------- */
+function go(h){location.hash=h}
+function route(){
+  const h=location.hash||'#/';
+  const [path,qs]=h.slice(1).split('?');
+  const parts=path.split('/').filter(Boolean);
+  const name=parts[0]||'home';
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.querySelectorAll('nav.main a').forEach(a=>a.classList.toggle('on',a.dataset.nav===name));
+  document.querySelector('nav.main').classList.remove('open');
+  if(name==='product'){renderPDP(parts[1]);document.getElementById('v-product').classList.add('on')}
+  else if(name==='bespoke'){
+    const piece=new URLSearchParams(qs||'').get('piece');
+    if(piece&&B_PIECES.find(p=>p.id===piece))bs.piece=piece;
+    renderBuilder();document.getElementById('v-bespoke').classList.add('on');
+  }
+  else if(name==='shop'){renderGrids();document.getElementById('v-shop').classList.add('on')}
+  else document.getElementById('v-home').classList.add('on');
+  if(!pendingJump)window.scrollTo({top:0,behavior:'instant'});
+}
+let pendingJump=null;
+document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();pendingJump=a.dataset.jump;
+  if(location.hash&&location.hash!=='#/'){location.hash='#/'}else route();
+  setTimeout(()=>{document.getElementById(pendingJump)?.scrollIntoView({behavior:'smooth'});pendingJump=null},60);
+}));
+window.addEventListener('hashchange',route);
+renderGrids();renderBag();route();
+</script>
+</body>
+</html>
