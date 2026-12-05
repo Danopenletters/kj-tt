@@ -251,7 +251,8 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--ink);outline-off
 .upload input{display:none}
 .preview{position:sticky;top:96px;align-self:start;background:var(--ink);color:var(--paper);border-radius:24px;overflow:hidden}
 .preview .stage{background:radial-gradient(circle at 50% 40%,#3a332c,#151311 70%);height:380px;display:grid;place-items:center;position:relative;overflow:hidden}
-#bSvg svg.item{max-height:82%;max-width:80%}
+#bSvg{position:absolute;inset:44px 24px 24px}
+#bSvg svg.item{width:100%!important;height:100%;filter:drop-shadow(0 26px 30px rgba(0,0,0,.55))}
 .preview .stage .badge{position:absolute;top:16px;left:16px;color:var(--kraft)}
 .preview .stage .one{position:absolute;top:12px;right:16px;font-family:var(--stencil);font-weight:900;font-size:30px;color:var(--red)}
 .preview svg.item{width:76%;height:86%;filter:drop-shadow(0 26px 30px rgba(0,0,0,.55));transition:.3s}
@@ -517,7 +518,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--ink);outline-off
       </div>
     </div>
     <aside class="preview">
-      <div class="stage"><span class="mono badge">Live preview</span><span class="one">1/1</span><div id="bSvg" style="width:100%;height:100%;display:grid;place-items:center"></div></div>
+      <div class="stage"><span class="mono badge">Live preview</span><span class="one">1/1</span><div id="bSvg"></div></div>
       <div class="summary">
         <dl id="bSum"></dl>
         <div class="tot"><span>Estimated from</span><b id="bTot">£45</b></div>
