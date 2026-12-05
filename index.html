@@ -284,7 +284,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--ink);outline-off
 .df{padding:20px 22px;border-top:1px solid var(--line);background:var(--paper2)}
 .df .row{display:flex;justify-content:space-between;margin-bottom:6px}
 .df .row.t{font-size:20px;font-weight:700;margin:8px 0 14px}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);background:var(--ink);color:var(--paper);padding:14px 20px;border-radius:999px;z-index:80;transition:.3s;font-weight:500;display:flex;gap:10px;align-items:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,220%);max-width:calc(100% - 32px);width:max-content;font-size:14px;background:var(--ink);color:var(--paper);padding:14px 20px;border-radius:999px;z-index:80;transition:.3s;font-weight:500;display:flex;gap:10px;align-items:center}
 .toast.on{transform:translate(-50%,0)}
 .modal{position:fixed;inset:0;display:grid;place-items:center;z-index:90;padding:20px;pointer-events:none;opacity:0;transition:.2s}
 .modal.on{opacity:1;pointer-events:auto;background:rgba(21,19,17,.55)}
@@ -324,12 +324,14 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--ink);outline-off
   .row2{grid-template-columns:1fr}
   .preview .stage{height:300px}
   .bagbtn .lbl{display:none}
+  .hide-m{display:none}
+  .card .tag{font-size:10px;padding:4px 7px}
 }
 </style>
 </head>
 <body>
 
-<div class="announce mono">Christmas orders open — <b>free monogramming</b> on every wallet · Bespoke one-offs now taking commissions</div>
+<div class="announce mono">Christmas orders open — <b>free monogramming</b> on every wallet<span class="hide-m"> · Bespoke one-offs now taking commissions</span></div>
 
 <header class="site">
   <div class="wrap hdr">
@@ -351,7 +353,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--ink);outline-off
   <div class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="mono" style="color:var(--kraft)">Est. leather workshop · Hand-cut · Saddle-stitched</span>
+        <span class="mono" style="color:var(--kraft)">Leather workshop · Hand-cut · Saddle-stitched</span>
         <h1 class="stencil">Made<br>by hand.<br><span class="r">Built</span><br>to last.</h1>
         <div>
           <p class="lede">Wallets, card holders and everyday carry, cut from whole hides of Horween and Badalassi leather and stitched by hand, one piece at a time.</p>
@@ -699,7 +701,7 @@ function quickAdd(id,vi){const p=byId(id),v=p.v[vi];addItem({key:[id,vi,null,'']
 function addItem(it){
   const ex=bag.find(b=>b.key===it.key);
   if(ex&&!it.bespoke)ex.qty+=it.qty;else bag.push(it);
-  save();renderBag();toast(`Added — ${it.name}`);
+  save();renderBag();toast(`Added to bag`);
 }
 function renderBag(){
   const n=bag.reduce((a,b)=>a+b.qty,0);
